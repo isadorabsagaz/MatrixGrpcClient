@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
@@ -7,16 +7,19 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
-    <ItemGroup>
-        <PackageReference Include="Grpc.Net.Client" Version="2.64.0" />
-        <PackageReference Include="Google.Protobuf" Version="3.24.1" />
-        <PackageReference Include="Grpc.Tools" Version="2.64.0">
-            <PrivateAssets>All</PrivateAssets>
-        </PackageReference>
-    </ItemGroup>
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <RootNamespace>MatrixGrpcClient</RootNamespace>
+    </PropertyGroup>
     
     <ItemGroup>
-        <Protobuf Include="Protos\matrix.proto" GrpcServices="Client" />
+        <Protobuf Include="Protos\matrix.proto" GrpcServices="Both" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Grpc.AspNetCore" Version="2.64.0"/>
     </ItemGroup>
 
 </Project>

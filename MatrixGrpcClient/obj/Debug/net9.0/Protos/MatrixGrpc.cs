@@ -64,6 +64,18 @@ namespace MatrixGrpcServer {
       get { return global::MatrixGrpcServer.MatrixReflection.Descriptor.Services[0]; }
     }
 
+    /// <summary>Base class for server-side implementations of MatrixWorker</summary>
+    [grpc::BindServiceMethod(typeof(MatrixWorker), "BindService")]
+    public abstract partial class MatrixWorkerBase
+    {
+      [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+      public virtual global::System.Threading.Tasks.Task<global::MatrixGrpcServer.MultiplyBlockResponse> MultiplyBlock(global::MatrixGrpcServer.MultiplyBlockRequest request, grpc::ServerCallContext context)
+      {
+        throw new grpc::RpcException(new grpc::Status(grpc::StatusCode.Unimplemented, ""));
+      }
+
+    }
+
     /// <summary>Client for MatrixWorker</summary>
     public partial class MatrixWorkerClient : grpc::ClientBase<MatrixWorkerClient>
     {
@@ -117,6 +129,25 @@ namespace MatrixGrpcServer {
       {
         return new MatrixWorkerClient(configuration);
       }
+    }
+
+    /// <summary>Creates service definition that can be registered with a server</summary>
+    /// <param name="serviceImpl">An object implementing the server-side handling logic.</param>
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    public static grpc::ServerServiceDefinition BindService(MatrixWorkerBase serviceImpl)
+    {
+      return grpc::ServerServiceDefinition.CreateBuilder()
+          .AddMethod(__Method_MultiplyBlock, serviceImpl.MultiplyBlock).Build();
+    }
+
+    /// <summary>Register service method with a service binder with or without implementation. Useful when customizing the service binding logic.
+    /// Note: this method is part of an experimental API that can change or be removed without any prior notice.</summary>
+    /// <param name="serviceBinder">Service methods will be bound by calling <c>AddMethod</c> on this object.</param>
+    /// <param name="serviceImpl">An object implementing the server-side handling logic.</param>
+    [global::System.CodeDom.Compiler.GeneratedCode("grpc_csharp_plugin", null)]
+    public static void BindService(grpc::ServiceBinderBase serviceBinder, MatrixWorkerBase serviceImpl)
+    {
+      serviceBinder.AddMethod(__Method_MultiplyBlock, serviceImpl == null ? null : new grpc::UnaryServerMethod<global::MatrixGrpcServer.MultiplyBlockRequest, global::MatrixGrpcServer.MultiplyBlockResponse>(serviceImpl.MultiplyBlock));
     }
 
   }

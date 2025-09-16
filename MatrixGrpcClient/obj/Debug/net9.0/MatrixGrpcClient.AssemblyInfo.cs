@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MatrixGrpcClient")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+695c8017f2c450f5d0e3e58d5bf61f4924c7fd69")]
 [assembly: System.Reflection.AssemblyProductAttribute("MatrixGrpcClient")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MatrixGrpcClient")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

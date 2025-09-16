@@ -1,10 +1,13 @@
-﻿using Grpc.Net.Client;
+﻿using MatrixGrpcClient.Services;
 using MatrixGrpcServer;
 
-var channel = GrpcChannel.ForAddress("http://localhost:5171");
-var client = new MatrixWorker.MatrixWorkerClient(channel); 
+var builder = WebApplication.CreateBuilder(args);
 
-var request = new MultiplyBlockRequest { StartRow = 0, EndRow = 3 };
-var response = await client.MultiplyBlockAsync(request);
+builder.Services.AddGrpc();
 
-Console.WriteLine($"'{response.ResultRows.Count}' lines received from the front-end");
+var app = builder.Build();
+    
+app.MapGrpcService<MatrixWorkerService>();
+app.MapGet("/", () => "Worker is running. Use gRPC client.");
+
+app.Run();

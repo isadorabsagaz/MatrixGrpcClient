@@ -27,17 +27,18 @@ namespace MatrixGrpcServer {
             "ChNQcm90b3MvbWF0cml4LnByb3RvEgZtYXRyaXgicAoUTXVsdGlwbHlCbG9j",
             "a1JlcXVlc3QSEAoIc3RhcnRSb3cYASABKAUSDgoGZW5kUm93GAIgASgFEhoK",
             "BXJvd3NBGAMgAygLMgsubWF0cml4LlJvdxIaCgVyb3dzQhgEIAMoCzILLm1h",
-            "dHJpeC5Sb3ciFQoDUm93Eg4KBnZhbHVlcxgBIAMoAiI4ChVNdWx0aXBseUJs",
-            "b2NrUmVzcG9uc2USHwoKcmVzdWx0Um93cxgBIAMoCzILLm1hdHJpeC5Sb3cy",
-            "XAoMTWF0cml4V29ya2VyEkwKDU11bHRpcGx5QmxvY2sSHC5tYXRyaXguTXVs",
-            "dGlwbHlCbG9ja1JlcXVlc3QaHS5tYXRyaXguTXVsdGlwbHlCbG9ja1Jlc3Bv",
-            "bnNlQhOqAhBNYXRyaXhHcnBjU2VydmVyYgZwcm90bzM="));
+            "dHJpeC5Sb3ciFQoDUm93Eg4KBnZhbHVlcxgBIAMoAiJKChVNdWx0aXBseUJs",
+            "b2NrUmVzcG9uc2USEAoIc3RhcnRSb3cYASABKAUSHwoKcmVzdWx0Um93cxgC",
+            "IAMoCzILLm1hdHJpeC5Sb3cyXAoMTWF0cml4V29ya2VyEkwKDU11bHRpcGx5",
+            "QmxvY2sSHC5tYXRyaXguTXVsdGlwbHlCbG9ja1JlcXVlc3QaHS5tYXRyaXgu",
+            "TXVsdGlwbHlCbG9ja1Jlc3BvbnNlQhOqAhBNYXRyaXhHcnBjU2VydmVyYgZw",
+            "cm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::MatrixGrpcServer.MultiplyBlockRequest), global::MatrixGrpcServer.MultiplyBlockRequest.Parser, new[]{ "StartRow", "EndRow", "RowsA", "RowsB" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::MatrixGrpcServer.Row), global::MatrixGrpcServer.Row.Parser, new[]{ "Values" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::MatrixGrpcServer.MultiplyBlockResponse), global::MatrixGrpcServer.MultiplyBlockResponse.Parser, new[]{ "ResultRows" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::MatrixGrpcServer.MultiplyBlockResponse), global::MatrixGrpcServer.MultiplyBlockResponse.Parser, new[]{ "StartRow", "ResultRows" }, null, null, null, null)
           }));
     }
     #endregion
@@ -539,6 +540,7 @@ namespace MatrixGrpcServer {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public MultiplyBlockResponse(MultiplyBlockResponse other) : this() {
+      startRow_ = other.startRow_;
       resultRows_ = other.resultRows_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
@@ -549,10 +551,22 @@ namespace MatrixGrpcServer {
       return new MultiplyBlockResponse(this);
     }
 
+    /// <summary>Field number for the "startRow" field.</summary>
+    public const int StartRowFieldNumber = 1;
+    private int startRow_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int StartRow {
+      get { return startRow_; }
+      set {
+        startRow_ = value;
+      }
+    }
+
     /// <summary>Field number for the "resultRows" field.</summary>
-    public const int ResultRowsFieldNumber = 1;
+    public const int ResultRowsFieldNumber = 2;
     private static readonly pb::FieldCodec<global::MatrixGrpcServer.Row> _repeated_resultRows_codec
-        = pb::FieldCodec.ForMessage(10, global::MatrixGrpcServer.Row.Parser);
+        = pb::FieldCodec.ForMessage(18, global::MatrixGrpcServer.Row.Parser);
     private readonly pbc::RepeatedField<global::MatrixGrpcServer.Row> resultRows_ = new pbc::RepeatedField<global::MatrixGrpcServer.Row>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -575,6 +589,7 @@ namespace MatrixGrpcServer {
       if (ReferenceEquals(other, this)) {
         return true;
       }
+      if (StartRow != other.StartRow) return false;
       if(!resultRows_.Equals(other.resultRows_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -583,6 +598,7 @@ namespace MatrixGrpcServer {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
+      if (StartRow != 0) hash ^= StartRow.GetHashCode();
       hash ^= resultRows_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -602,6 +618,10 @@ namespace MatrixGrpcServer {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
+      if (StartRow != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(StartRow);
+      }
       resultRows_.WriteTo(output, _repeated_resultRows_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
@@ -613,6 +633,10 @@ namespace MatrixGrpcServer {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (StartRow != 0) {
+        output.WriteRawTag(8);
+        output.WriteInt32(StartRow);
+      }
       resultRows_.WriteTo(ref output, _repeated_resultRows_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
@@ -624,6 +648,9 @@ namespace MatrixGrpcServer {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
+      if (StartRow != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(StartRow);
+      }
       size += resultRows_.CalculateSize(_repeated_resultRows_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -636,6 +663,9 @@ namespace MatrixGrpcServer {
     public void MergeFrom(MultiplyBlockResponse other) {
       if (other == null) {
         return;
+      }
+      if (other.StartRow != 0) {
+        StartRow = other.StartRow;
       }
       resultRows_.Add(other.resultRows_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
@@ -653,7 +683,11 @@ namespace MatrixGrpcServer {
           default:
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
-          case 10: {
+          case 8: {
+            StartRow = input.ReadInt32();
+            break;
+          }
+          case 18: {
             resultRows_.AddEntriesFrom(input, _repeated_resultRows_codec);
             break;
           }
@@ -672,7 +706,11 @@ namespace MatrixGrpcServer {
           default:
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
-          case 10: {
+          case 8: {
+            StartRow = input.ReadInt32();
+            break;
+          }
+          case 18: {
             resultRows_.AddEntriesFrom(ref input, _repeated_resultRows_codec);
             break;
           }
